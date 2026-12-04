@@ -14,12 +14,7 @@ export const up = (pgm) => {
     username: { type: 'text', notNull: true },
     email: { type: 'text', notNull: true },
     password_hash: { type: 'text', notNull: true },
-    role: {
-      type: 'text',
-      notNull: true,
-      default: 'user',
-      check: "role IN ('superadmin', 'admin', 'user')",
-    },
+    role: { type: 'text', notNull: true, default: 'user', check: "role IN ('superadmin', 'admin', 'user')" },
     is_active: { type: 'boolean', notNull: true, default: true },
     must_change_password: { type: 'boolean', notNull: true, default: true },
     created_at: { type: 'timestamptz', notNull: true, default: pgm.func('now()') },
@@ -30,7 +25,7 @@ export const up = (pgm) => {
   pgm.sql('CREATE UNIQUE INDEX users_username_unique ON users (lower(username));');
   pgm.sql('CREATE UNIQUE INDEX users_email_unique ON users (lower(email));');
 
-  // Isa lang ang puwedeng Superadmin sa buong sistema
+  // Isa lang ang puwedeng Superadmin sa buong system
   pgm.sql("CREATE UNIQUE INDEX users_one_superadmin ON users (role) WHERE role = 'superadmin';");
 };
 
